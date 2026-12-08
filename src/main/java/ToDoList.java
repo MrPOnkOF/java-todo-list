@@ -39,6 +39,12 @@ public class ToDoList {
         return tasks.size();
     }
 
+    public void clearTasks(){
+        tasks.clear();
+    }
+
+    // COMPLETION OF TASKS
+
     public void completedTask(int taskNumber) {
         int index = taskNumber - 1;
         if (index >= 0 && index < tasks.size()) {
@@ -50,20 +56,68 @@ public class ToDoList {
         }
 
     }
-
+    public boolean switchCompletedTask(int taskNumber) {
+        int index = taskNumber - 1;
+        if (index >= 0 && index < tasks.size()) {
+            Task currentTask = tasks.get(index);
+            currentTask.setCompleted(!currentTask.isCompleted());
+            if (currentTask.isCompleted()){
+                System.out.println(currentTask.getName() + " Is now completed.");
+                return true;
+            }
+            else{
+                System.out.println(currentTask.getName() + " Is now uncompleted.");
+                return true;
+            }
+        }return  false;
+    }
     public void showCompletedTasks() {
+        int completedTaskCount = 0;
         for (int index = 0; index < tasks.size(); index++) {
             Task currentTask = tasks.get(index);
             if (currentTask.isCompleted()) {
+                completedTaskCount++;
                 String status = " -- Status: Completed ";
                 String priority = " -- Priority: " + currentTask.getPriority();
                 int taskIndex = index + 1;
                 System.out.println(taskIndex + ". " + currentTask.getName() + status
-                + priority);
-
+                        + priority);
+            }
+        }
+        if  (completedTaskCount > 0) {
+            System.out.println("Total tasks completed: " + completedTaskCount);
+        }
+        else{
+            System.out.println("No completed tasks in the list yet.");
         }
     }
-}
+
+    public boolean changeName(int taskNumber, String newName){
+        int index = taskNumber - 1;
+            if (index >= 0 && index < tasks.size()) {
+                Task currentTask = tasks.get(index);
+                    String oldName = currentTask.getName();
+                    currentTask.setName(newName);
+                    System.out.println(oldName + " is now changed on:  " + currentTask.getName());
+                return true;
+            } else {
+                System.out.println("This number is not in the list");
+        }return false;
+    }
+    public boolean changePriority(int taskNumber, Priority newPriority){
+        int index = taskNumber - 1;
+        if (index >= 0 && index < tasks.size()) {
+            Task currentTask = tasks.get(index);
+            String oldPriority = currentTask.getPriority().toString();
+            currentTask.setPriority(newPriority);
+                System.out.println(oldPriority + " is now changed on:  " + currentTask.getPriority());
+                return true;
+
+        } else {
+            System.out.println("This number is not in the list");
+        }return false;
+    }
+
     public void removeTask(int taskNumber) {
         int index = taskNumber - 1;
         if (index >= 0 && index < tasks.size()) {
@@ -75,8 +129,29 @@ public class ToDoList {
             System.out.println("This number is not in the list");
         }
     }
+    public int removeAllCompletedTasks(){
+        int i = 0;
+        for (int index = 0; index < tasks.size(); index++) {
+            if (tasks.get(index).isCompleted()){
+                tasks.remove(index);
+                index -= 1;
+                i++;
+            }
+        }
+        System.out.println("Tasks removed in total: " + i);
+        return i;
+    }
+    public int removeAllTasks(){
+        int removeCount = tasks.size();
+        tasks.clear();
+        System.out.println("Tasks removed in total: " + removeCount);
+        return removeCount;
+    }
         public void findTask(String nameOfTask) {
             boolean found = false;
+            if (nameOfTask == null || nameOfTask.isBlank()) {
+                throw new IllegalArgumentException("Name cannot be empty");
+            }
             for (int index = 0; index < tasks.size(); index++) {
                 Task currentTask = tasks.get(index);
                 String priority = " -- Priority: " + currentTask.getPriority();
@@ -90,10 +165,12 @@ public class ToDoList {
         }
 
     public void removeTaskByName(String nameOfTask) {
-
+        if (nameOfTask == null || nameOfTask.isBlank()){
+            throw new IllegalArgumentException("Task name cannot be empty");
+        }
         for(int index = 0; index < tasks.size(); index++){
             Task currentTask = tasks.get(index);
-            if(currentTask.getName().toLowerCase().contains(nameOfTask.toLowerCase())){
+                if(currentTask.getName().toLowerCase().contains(nameOfTask.toLowerCase())){
                 tasks.remove(index);
                 System.out.println(currentTask.getName() + ": Is now removed");
                 return;

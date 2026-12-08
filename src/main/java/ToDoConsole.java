@@ -1,4 +1,3 @@
-import java.util.InputMismatchException;
 import java.util.Scanner;
 
 
@@ -22,7 +21,7 @@ public class ToDoConsole {
 
     public void newTasks(ToDoList todoList) {
         while (true) {
-        System.out.println("How many task do you want to add?: ");
+        System.out.println("How many tasks do you want to add?: ");
             int taskAmount = readInt();
             if (taskAmount == 0) {
                 System.out.println("Invalid number");
@@ -30,6 +29,10 @@ public class ToDoConsole {
             }
             if (taskAmount < 0) {
                 System.out.println("Number of task can't be negative");
+                continue;
+            }
+            if (taskAmount > 10) {
+                System.out.println("Number of task can't be more than 10\n");
                 continue;
             }
                 for (int i = 0; i < taskAmount; i++) {
@@ -82,26 +85,19 @@ public class ToDoConsole {
         System.out.println("Which task would you like to set as completed?");
             int taskNumber = readInt();
                 todoList.completedTask(taskNumber);
-
     }
 
-    public void askToRemoveTask(ToDoList todoList) {
-        System.out.println("Which task would you like to remove?");
-            int inputTaskNumber = readInt();
-            todoList.removeTask(inputTaskNumber);
-    }
-
-    public void askToRemoveTaskByName(ToDoList todoList){
-        System.out.println("Which task would you like to remove?");
-        String inputTaskName = scan.nextLine();
-        todoList.removeTaskByName(inputTaskName);
-    }
 
     public void askToFoundTask(ToDoList todoList){
-        System.out.println("Which task would you like to found?" +
-                "\n//write some word from the task");
-        String inputWord = scan.nextLine();
-        todoList.findTask(inputWord);
+        try {
+            System.out.println("Which task would you like to found?" +
+                    "\n//write some word from the task");
+            String inputWord = scan.nextLine();
+            todoList.findTask(inputWord);
+        }
+        catch(IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
     }
 
-    }
+}

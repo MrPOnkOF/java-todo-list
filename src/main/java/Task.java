@@ -2,6 +2,7 @@ public class Task {
     private String name;
     private boolean completed;
     private Priority priority;
+    private int id;
 
     public Task(String name, Priority priority) {
         this.name = name;
@@ -21,6 +22,13 @@ public class Task {
         this.completed = completed;
     }
     public void setPriority(Priority priority) {
-        this.priority = priority;
-    }
+        if (priority == null) {
+        throw new IllegalArgumentException("Priority cannot be null");
+        }
+        this.priority = priority; }
+    public void setName(String name){
+        if (name == null || name.isBlank()) {
+        throw new IllegalArgumentException("New name cannot be empty");
+    } this.name = name;
+}
 }

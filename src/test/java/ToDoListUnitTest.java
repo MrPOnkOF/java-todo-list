@@ -1,9 +1,7 @@
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ToDoListUnitTest {
     @Test
@@ -56,7 +54,7 @@ public class ToDoListUnitTest {
         toDoList.addTask("Learn SQL", Priority.MEDIUM);
         int initialCount = toDoList.getTaskCount();
         toDoList.removeTask(99);
-        assertEquals(2, initialCount);
+        assertEquals(toDoList.getTaskCount(), initialCount);
     }
     @Test
     public void shouldRemoveTaskByName(){
@@ -91,6 +89,56 @@ public class ToDoListUnitTest {
     @Test
     public void shouldStartWithEmptyList(){
         assertEquals(0, toDoList.getTaskCount());
+    }
+    @Test
+    public void shouldChangePriority(){
+        toDoList.addTask("Learn Java", Priority.HIGH);
+        toDoList.changePriority(1, Priority.MEDIUM);
+        assertTrue(toDoList.changePriority(1, Priority.MEDIUM));
+        assertEquals(Priority.MEDIUM, toDoList.getTask(1).getPriority());
+    }
+    @Test
+    public void shouldChangeNULLPriority(){
+        toDoList.addTask("Learn Java", Priority.HIGH);
+        assertThrows(IllegalArgumentException.class, () -> {
+            toDoList.changePriority(1, null);
+        });
+    }
+    @Test
+    public void shouldToggleCompletedTaskTwice(){
+        toDoList.addTask("Learn Java", Priority.HIGH);
+        toDoList.completedTask(1);
+        assertTrue(toDoList.switchCompletedTask(1));
+        assertFalse(toDoList.getTask(1).isCompleted());
+    }
+    @Test
+    public void shouldNotToggleInvalidNumber(){
+        toDoList.addTask("Learn Java", Priority.HIGH);
+        assertFalse(toDoList.switchCompletedTask(3));
+    }
+    @Test
+    public void shouldRenameTask(){
+        toDoList.addTask("Learn Java", Priority.HIGH);
+        assertTrue(toDoList.changeName(1, "Booka"));
+        assertEquals("Booka", toDoList.getTask(1).getName());
+    }
+    @Test
+    public void shouldKeepOldNameAfterInvalidRename(){
+        toDoList.addTask("Learn Java", Priority.HIGH);
+        assertThrows(IllegalArgumentException.class, () -> {
+            toDoList.changeName(1, " ");
+        });
+        assertEquals("Learn Java", toDoList.getTask(1).getName());
+    }
+    @Test
+    public void shouldCorrectlyCheckNullInFindTask(){
+        toDoList.addTask("Learn Java", Priority.HIGH);
+        assertThrows(IllegalArgumentException.class, () -> {
+            toDoList.findTask(null);
+        });
+        assertThrows(IllegalArgumentException.class, () -> {
+            toDoList.findTask(" ");
+        });
     }
 
 

@@ -10,21 +10,22 @@ public class Main {
 
         ToDoList todoList = new ToDoList();
         ToDoConsole console = new ToDoConsole(scan);
+        TaskManagementMenu taskMenu = new TaskManagementMenu(scan);
         ToDoBar todoBar = new ToDoBar(scan);
         CategoriesHashSet category = new CategoriesHashSet();
 
 
         System.out.println("=== To-Do List ===");
 
-        category.addCategory("Study");
-        category.addCategory("Work");
-        category.addCategory("Sport");
-        category.addCategory("work");
-        category.removeCategory("Study");
-        category.showCategories();
+//        category.addCategory("Study");
+//        category.addCategory("Work");
+//        category.addCategory("Sport");
+//        category.addCategory("work");
+//        category.removeCategory("Study");
+//        category.showCategories();
 
         todoList.addDefaultTasks();
-        todoBar.start(todoList, console);
+        todoBar.start(todoList, console, taskMenu);
 
         System.out.println();
         System.out.println("End of List.");
