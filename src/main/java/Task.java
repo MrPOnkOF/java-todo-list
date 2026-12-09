@@ -2,13 +2,21 @@ public class Task {
     private String name;
     private boolean completed;
     private Priority priority;
-    private int id;
+    private final int id;
 
-    public Task(String name, Priority priority) {
+    public Task(int id, String name, Priority priority) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Name can't be empty");
+        }
+        if (priority == null) {
+            throw new IllegalArgumentException("Priority can't be null");
+        }
+        this.id = id;
         this.name = name;
         this.completed = false;
         this.priority = priority;
     }
+    public int getId(){return id;}
     public String getName() {
         return name;
     }

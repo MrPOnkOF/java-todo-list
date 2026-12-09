@@ -2,8 +2,8 @@ import java.util.ArrayList;
 public class TaskTest {
     public static void main(String[] args) {
         ArrayList<Task> tasks =  new ArrayList<Task>();
-        Task task = new Task("Learn Java", Priority.HIGH);
-        Task task2 = new Task("Learn Cooking", Priority.MEDIUM);
+        Task task = new Task(1, "Learn Java", Priority.HIGH);
+        Task task2 = new Task(2, "Learn Cooking", Priority.MEDIUM);
         task.setCompleted(true);
         System.out.println(task.getName() + " " + task.isCompleted() + " " + task.getPriority());
         tasks.add(task);
